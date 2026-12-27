@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Question ♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center; padding: 20px; overflow-x: hidden;
+    background: radial-gradient(circle at top, #fff4f8, #ffc2d6);
+    color: #7a2848; font: 500 1.05rem/1.6 "Cormorant Garamond", Georgia, serif; text-align: center;
+  }
+  section { display: none; position: relative; z-index: 2; width: min(420px, 100%); }
+  section.show { display: block; animation: fade .9s; }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes beat { 0%, 40%, 100% { scale: 1; } 20% { scale: 1.18; } }
+  h1 { font: 700 clamp(2.5rem, 12vw, 3.5rem)/1.2 "Great Vibes", cursive; margin-bottom: 14px; }
+
+  button { font: 700 1.05rem "Cormorant Garamond", Georgia, serif; border: 0; cursor: pointer; touch-action: manipulation; user-select: none; }
+  .pill { padding: 14px 30px; border-radius: 99px; background: #e0457b; color: #fff; box-shadow: 0 8px 18px #c2426a55; }
+
+  #envelope {
+    display: block; position: relative; margin: 26px auto;
+    width: min(280px, 78vw); aspect-ratio: 3 / 2;
+    background: #ff8fb1; border-radius: 16px; box-shadow: 0 20px 34px #c2426a55;
+  }
+  #envelope::before {
+    content: ""; position: absolute; inset: 0 0 38% 0; border-radius: 16px 16px 0 0;
+    background: #ff739d; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  #envelope span {
+    position: absolute; left: 50%; top: 62%; translate: -50% -50%;
+    font-size: 4.2rem; color: #b5103f; animation: beat 1.3s infinite;
+  }
+
+  .paper {
+    min-height: 330px; margin-bottom: 20px; padding: 28px 22px;
+    background: #fff9fb; border-radius: 22px; box-shadow: 0 16px 34px #c2426a40;
+  }
+  .paper p { margin-bottom: 12px; }
+
+  #buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; align-items: center; position: relative; margin-top: 44px; }
+  #yes { position: relative; z-index: 2; transition: scale .25s; }
+  #no { position: relative; z-index: 3; padding: 14px 24px; border-radius: 99px; background: #fff; color: #7a2848; white-space: nowrap; transition: transform .2s; }
+
+  .big { font-size: 7rem; line-height: 1.1; color: #e0457b; animation: beat 1.1s infinite; }
+  ul { list-style: none; margin: 18px 0; padding: 18px; background: #fff9fb; border-radius: 22px; }
+  .heart { position: fixed; z-index: 1; pointer-events: none; line-height: 1; }
+
+  body { padding-bottom: 130px; background: linear-gradient(160deg,#fff5f9,#ffc2d6,#ffe0f0,#ffaecb); background-size: 300% 300%; animation: sky 12s ease infinite alternate; }
+  @keyframes sky { to { background-position: 100% 100%; } }
+  @keyframes bob { 50% { translate: 0 -9px; } }
+  @keyframes sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+  @keyframes fall { to { translate: 70px 110vh; rotate: 360deg; } }
+  @keyframes fly { 50% { translate: 55vw -9vh; } 100% { translate: 82vw 8vh; } }
+  h1 { color: #c9184a; text-shadow: 0 3px 0 #fff; animation: bob 3s ease-in-out infinite; }
+  .garden { position: fixed; inset: auto 0 0 0; height: 150px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 1; overflow: hidden; }
+  .garden svg { flex: none; margin: 0 -14px; transform-origin: bottom; animation: sway 3.5s ease-in-out infinite alternate; }
+  .fall, .fly { position: fixed; z-index: 1; pointer-events: none; }
+  .fall { top: -40px; animation: fall linear infinite; }
+  .fly { left: 2vw; font-size: 1.9rem; animation: fly 15s ease-in-out infinite alternate; }
+  .paper { position: relative; rotate: -1.2deg; border: 3px dashed #ff8fb1; border-radius: 10px 40px; background: repeating-linear-gradient(#fff9fb 0 31px,#ffdce8 31px 32px); }
+  .paper::before { content: ""; position: absolute; top: -15px; left: 50%; translate: -50%; width: 110px; height: 28px; background: #ff8fb1aa; rotate: -3deg; }
+  .paper::after { content: "🌷"; position: absolute; right: -10px; bottom: -18px; font-size: 3rem; rotate: 15deg; }
+  .mascot { font-size: 5rem; line-height: 1.2; animation: bob 1.6s infinite; }
+  #blooms { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 22px 0; }
+  .bloom { width: 90px; background: none; animation: bob 2s infinite; }
+  .bloom:nth-child(even) { animation-delay: -1s; }
+  .bloom svg { width: 100%; filter: drop-shadow(0 6px 6px #c2426a66); }
+  .bloom.open { animation: none; scale: 1.18; }
+  #reason { min-height: 4em; font: 700 1.7rem/1.3 "Great Vibes", cursive; }
+  ul { background: none; padding: 0; }
+  li { margin: 10px 0; padding: 9px 16px; background: #fff; border-radius: 99px; box-shadow: 0 5px 12px #c2426a33; rotate: -1deg; }
+  li:nth-child(2) { rotate: 1deg; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0 18px; }
+  .chips button { padding: 10px 18px; border-radius: 99px; background: #fff; color: #c9184a; box-shadow: 0 5px 0 #ff8fb1; }
+  #ticket { margin: 0 0 18px; padding: 18px; background: #fff; border: 3px dashed #e0457b; border-radius: 18px; rotate: 1.5deg; }
+
+  #envelope { background: none; box-shadow: none; perspective: 800px; margin-top: 80px; z-index: 0; animation: float 3s ease-in-out infinite; }
+  #envelope::before { display: none; }
+  #envelope i { position: absolute; inset: 0; border-radius: 14px; font-style: normal; }
+  #envelope .back { background: #e85d8a; box-shadow: 0 22px 34px #c2426a66; }
+  #envelope .note { inset: 12px 18px; z-index: 1; padding-top: 14px; background: #fff9fb; color: #c9184a; font: 700 1.6rem "Great Vibes", cursive; transition: transform .8s .5s; }
+  #envelope .front { z-index: 2; background: linear-gradient(#ff98b9,#ff739d); clip-path: polygon(0 0,50% 55%,100% 0,100% 100%,0 100%); }
+  #envelope .flap { z-index: 3; bottom: auto; height: 58%; background: #ff5f90; clip-path: polygon(0 0,100% 0,50% 100%); transform-origin: top; transition: transform .6s, z-index 0s .3s; }
+  #envelope span { z-index: 4; top: 56%; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; border: 4px double #ffc2d6; background: radial-gradient(#e0245e,#9d0d38); color: #fff; font-size: 2rem; transition: opacity .3s; }
+  #envelope.open { animation: none; }
+  #envelope.open .flap { transform: rotateX(180deg); z-index: 0; }
+  #envelope.open .note { transform: translateY(-65%); }
+  #envelope.open span { opacity: 0; }
+  @keyframes float { 50% { translate: 0 -12px; rotate: -2deg; } }
+  .paper:not(.done) p:last-child::after { content: " ✏️"; }
+  .paper p:first-child, .paper.done p:last-child { font: 700 1.8rem "Great Vibes", cursive; color: #c9184a; }
+  .sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .garden { height: 180px; overflow: visible; }
+  .garden svg { pointer-events: auto; cursor: pointer; animation: grow 1.4s backwards, sway 3s ease-in-out infinite alternate; }
+  @keyframes grow { from { scale: 0; } }
+  .eyes { transform-origin: 30px 28px; animation: blink 4s infinite; }
+  @keyframes blink { 0%,93%,100% { scale: 1 1; } 96% { scale: 1 .1; } }
+  .react { position: fixed; z-index: 6; pointer-events: none; font-size: 1.7rem; }
+  .say { display: inline-block; margin-bottom: 12px; padding: 6px 18px; background: #fff; border-radius: 99px; color: #c9184a; font-weight: 700; box-shadow: 0 5px 12px #c2426a33; }
+
+  body { padding-top: 125px; padding-bottom: 160px; }
+  .vine { position: fixed; inset: 0 0 auto 0; height: 0; z-index: 1; pointer-events: none; }
+  .vine svg.stem { position: absolute; top: 0; left: 0; width: 100%; height: 30px; }
+  .vine .leaves { position: absolute; top: -6px; left: 0; width: 100%; overflow: hidden; white-space: nowrap; font-size: 1.3rem; }
+  .vine span { position: absolute; top: 10px; width: 3px; background: #4f9a68; transform-origin: top; animation: swing 4s ease-in-out infinite alternate; }
+  .vine span::before { content: "🍃"; position: absolute; top: 30%; left: -1px; font-size: .9rem; }
+  .vine b { position: absolute; top: calc(100% - 6px); left: -15px; width: 34px; font-size: 1.5rem; line-height: 34px; pointer-events: auto; cursor: pointer; }
+  .vine b svg { width: 100%; vertical-align: top; }
+  @keyframes swing { from { rotate: -9deg; } to { rotate: 9deg; } }
+  .garden::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -38px; height: 66px; border-radius: 50%; background: #72c28a; z-index: -1; }
+  .bug { position: fixed; bottom: 8px; left: -40px; z-index: 1; pointer-events: none; font-size: 1.4rem; animation: crawl 20s linear infinite; }
+  @keyframes crawl { to { translate: 115vw 0; } }
+  #bouquet { position: relative; width: 180px; height: 135px; margin: 0 auto; }
+  #bouquet span { position: absolute; left: 50%; bottom: 18px; width: 54px; margin-left: -27px; transform-origin: 50% 100%; }
+  #bouquet svg { width: 100%; }
+  #bouquet::after { content: "🎀"; position: absolute; left: 50%; bottom: 0; translate: -50%; font-size: 2.6rem; }
+  #bouquet:empty::after { display: none; }
+  #bouquet.full { animation: bob 1.2s infinite; }
+
+  body { font-size: 1.3rem; font-synthesis: none; color: #7d2e4f; background: linear-gradient(165deg,#fffafb,#fde3ec,#f8cbdc,#fdeef3); background-size: 300% 300%; }
+  h1, .note, #reason, .paper p:first-child, .paper.done p:last-child { font-weight: 400; }
+  h1 { color: #b83b68; text-shadow: 0 2px 12px #fff; }
+  .pill { background: linear-gradient(135deg,#e8799f,#c24673); border: 1px solid #f6d5b8; box-shadow: 0 10px 24px #c2467344; letter-spacing: .03em; }
+  .paper { rotate: 0deg; border: 1px solid #e9bfa8; outline: 1px solid #e9bfa8; outline-offset: -9px; border-radius: 22px; background: #fffaf9ee; }
+  .paper::before { background: #f4b6ca99; }
+  li, .say, .chips button, #no, #ticket { border: 1px solid #efc3b4; box-shadow: 0 8px 18px #c2467322; }
+  #ticket { border-style: double; border-width: 4px; }
+  .garden::before { background: linear-gradient(#b9d6bd,#93bb9c); }
+  .bloom { filter: none; }
+  .bloom svg { overflow: visible; filter: drop-shadow(0 8px 10px #c2467355); }
+  .bloom .petal { transform-origin: 30px 30px; transform: scale(.36,.58); transition: transform 1.3s cubic-bezier(.25,1.3,.4,1); }
+  .bloom .l2 .petal { transition-delay: .2s; }
+  .bloom .l3 .petal { transition-delay: .4s; }
+  .bloom.open .petal { transform: scale(1); }
+</style>
+</head>
+<body>
+  <section id="start" class="show">
+    <h1 id="greeting">Someone has a letter for you</h1>
+    <button id="envelope" aria-label="Open the letter"><i class="back"></i><i class="note">For you 💌</i><i class="front"></i><i class="flap"></i><span>♥&#xFE0E;</span></button>
+    <p>Tap the heart to open it. Turn your sound on 🎶</p>
+  </section>
+
+  <section id="letter">
+    <div class="paper" id="paper"></div>
+    <button class="pill" id="next" hidden>Pick my flowers 🌸</button>
+  </section>
+
+  <section id="reasons">
+    <h1>Pick my flowers</h1>
+    <p>Tap every flower. Each one hides a reason.</p>
+    <div id="blooms"></div>
+    <p id="reason"></p>
+    <div id="bouquet"></div>
+    <p id="count">Pick them all to make a bouquet 💐</p>
+    <button class="pill" id="toAsk" hidden>One last question ♥</button>
+  </section>
+
+  <section id="ask">
+    <div class="mascot" id="mascot">🥰</div>
+    <div class="say" id="say">I'm so nervous... 👉👈</div>
+    <p>A little question for you...</p>
+    <h1 id="question">Can I court you?</h1>
+    <p>Please answer honestly... ❤️</p>
+    <div id="buttons">
+      <button class="pill" id="yes">YES ❤️</button>
+      <button id="no">NO</button>
+    </div>
+  </section>
+
+  <section id="done">
+    <div class="big">♥&#xFE0E;</div>
+    <h1>I knew it... ❤️</h1>
+    <p>You just made me so happy! 💗</p>
+    <ul>
+      <li>I promise to respect you and your pace.</li>
+      <li>I promise to always be honest with you.</li>
+      <li>I promise to show it, not just say it.</li>
+    </ul>
+    <p>The day you said yes:<br><b id="date"></b></p>
+    <p><b>Pick our first date:</b></p>
+    <div class="chips"><button>🍦 Ice cream</button><button>🎬 Movie</button><button>🧺 Picnic</button><button>🍜 Food trip</button></div>
+    <div id="ticket" hidden></div>
+    <button class="pill" id="hug">Send a hug 🤗</button>
+    <p id="hugs"></p>
+    <p>Screenshot this and send it to me 📸</p>
+  </section>
+
+  <audio id="music" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+  // ========= EDIT HERE =========
+  const VOLUME = 0.1;   // music volume: 0.0 (silent) to 1.0 (loudest)
+  const NAME = "";      // their name, for example "Anna"
+  const LETTER = [
+    "Hi. I've been wanting to tell you something.",
+    "You make ordinary days feel softer and brighter.",
+    "I like you. Not just a little.",
+    "I want to know you more, and show you that I'm serious.",
+    "Whatever you answer, thank you for reading this. ♥"
+  ];
+  const REASONS = [
+    "Your smile makes my day better.",
+    "It's so easy to be with you.",
+    "I love the way you care about people.",
+    "You make me want to be better.",
+    "Simply because you're you. 💗"
+  ];
+  const NO_TEXT = ["Are you sure? 🥺", "Think again 💭", "Really? 💔", "Wrong button 🙈", "Can't catch me 😝", "Try the pink one 💗"];
+  // =============================
+
+  const $ = id => document.getElementById(id);
+  const music = $("music"), yes = $("yes"), no = $("no"), buttons = $("buttons");
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const random = (min, max) => min + Math.random() * (max - min);
+  const COLORS = ["#ff4d7d", "#ff8fb1", "#e0457b", "#fff", "#c9184a"];
+  let started = false, skip = false, dodges = 0, lastDodge = 0;
+
+  if (NAME) {
+    $("greeting").textContent = "A letter for you, " + NAME;
+    $("question").textContent = NAME + ", can I court you?";
+  }
+
+  function show(id) {
+    document.querySelectorAll("section").forEach(s => s.classList.toggle("show", s.id === id));
+    scrollTo(0, 0);
+  }
+
+  function startMusic() {
+    if (navigator.audioSession) navigator.audioSession.type = "playback"; // iPhone silent mode
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    // iPhones ignore music.volume, so online we control volume with Web Audio
+    if (location.protocol.startsWith("http") && Audio) {
+      const context = new Audio(), gain = context.createGain();
+      gain.gain.value = VOLUME;
+      context.createMediaElementSource(music).connect(gain).connect(context.destination);
+      context.resume();
+    } else {
+      music.volume = VOLUME;
+    }
+    music.play().catch(() => {});
+    started = true;
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (started) document.hidden ? music.pause() : music.play().catch(() => {});
+  });
+
+  function heart(x, y, dx, dy, time) {
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = Math.random() < 0.2 ? "🌸" : "♥\uFE0E";
+    h.style.cssText = `left:${x}px;top:${y}px;font-size:${random(12, 34)}px;color:${COLORS[Math.floor(random(0, COLORS.length))]}`;
+    document.body.append(h);
+    h.animate(
+      [{ transform: "none", opacity: 1 }, { transform: `translate(${dx}px,${dy}px) rotate(${random(-40, 40)}deg)`, opacity: 0 }],
+      { duration: time, easing: "ease-out" }
+    ).onfinish = () => h.remove();
+  }
+
+  function burst(x, y, count, reach) {
+    for (let i = 0; i < count; i++) {
+      const angle = random(0, 6.28), distance = random(reach / 3, reach);
+      heart(x, y, Math.cos(angle) * distance, Math.sin(angle) * distance, 1300);
+    }
+  }
+
+  setInterval(() => { if (!document.hidden) heart(random(0, innerWidth), innerHeight, random(-40, 40), -innerHeight, 7000); }, 1800);
+  document.addEventListener("pointerdown", e => burst(e.clientX, e.clientY, 5, 60));
+
+  $("envelope").onclick = async () => {
+    if ($("envelope").classList.contains("open")) return;
+    startMusic();
+    $("envelope").classList.add("open");
+    react(["💌", "💗", "✨", "🌸"], 14);
+    await wait(1600);
+    show("letter");
+    for (const line of ["Dear " + (NAME || "you") + ",", ...LETTER, "Yours, hopefully 💗"]) {
+      const p = document.createElement("p");
+      $("paper").append(p);
+      for (const letter of line) {
+        p.textContent += letter;
+        if (!skip) await wait(40);
+      }
+      if (!skip) await wait(500);
+    }
+    $("paper").classList.add("done");
+    react(["🥰", "💗", "🙈"], 9);
+    $("next").hidden = false;
+  };
+  $("paper").onclick = () => skip = true; // tap the letter to skip typing
+  $("next").onclick = () => show("reasons");
+  $("toAsk").onclick = () => show("ask");
+
+  function dodge(e) {
+    e.preventDefault();
+    lastDodge = Date.now();
+    no.textContent = NO_TEXT[dodges++ % NO_TEXT.length];
+    const [face, words] = MOODS[(dodges - 1) % MOODS.length];
+    $("mascot").textContent = face;
+    $("say").textContent = words;
+    react([face], 4, e.clientX, e.clientY);
+    yes.style.scale = Math.min(1 + dodges * 0.08, 1.5);
+    const box = buttons.getBoundingClientRect(), y_ = yes.getBoundingClientRect();
+    const w = no.offsetWidth, h = no.offsetHeight;
+    let x, y, tries = 0;
+    do {
+      x = random(10, innerWidth - w - 10);
+      y = random(10, innerHeight - h - 10);
+    } while (++tries < 40 && x < y_.right + 50 && x + w > y_.left - 50 && y < y_.bottom + 40 && y + h > y_.top - 40);
+    no.style.transform = `translate(${x - box.left - no.offsetLeft}px, ${y - box.top - no.offsetTop}px)`;
+  }
+  no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") dodge(e); });
+  no.addEventListener("pointerdown", dodge);
+  no.addEventListener("click", e => { if (e.detail === 0) dodge(e); }); // keyboard
+
+  yes.onclick = () => {
+    if (Date.now() - lastDodge < 400) return; // no accidental yes while NO escapes
+    show("done");
+    react(["🥳", "🎉", "😍", "💗", "🌷", "✨", "🥰"], 35);
+    $("date").textContent = new Date().toLocaleDateString("en-US", { dateStyle: "long" });
+    for (let i = 0; i < 8; i++) {
+      setTimeout(() => burst(random(40, innerWidth - 40), random(60, innerHeight * 0.7), 28, 160), i * 350);
+    }
+  };
+
+  // ----- flowers, petals and butterflies -----
+  const TONES = ["#ee7fa6", "#f6a5c0", "#ffc9da", "#d6537f", "#e8a0bf"];
+  // layered petals: they start as a bud in the game and open when picked
+  function flower(color, stem) {
+    const ring = (layer, count, size, turn, fill) => `<g class="l${layer}">` + Array.from({ length: count }, (_, i) =>
+      `<g transform="rotate(${i * 360 / count + turn} 30 30) translate(30 30) scale(${size}) translate(-30 -30)"><path class="petal" d="M30 30C15 23 16 4 30 2C44 4 45 23 30 30Z" fill="${fill}" stroke="#fff" stroke-width="1.2"/></g>`).join("") + "</g>";
+    const stalk = stem ? '<path d="M30 40Q26 75 30 110" fill="none" stroke="#7fa88b" stroke-width="3"/><path d="M29 84q-20-3-23-20q20 0 23 20" fill="#9cc3a5"/>' : "";
+    return `<svg viewBox="0 0 60 ${stem ? 110 : 60}">${stalk}${ring(1, 8, 1, 0, color)}${ring(2, 6, 0.72, 30, "#ffe3ec")}${ring(3, 5, 0.46, 8, color)}<circle cx="30" cy="30" r="3.5" fill="#f6cf80"/></svg>`;
+  }
+
+  function decorate(tag, className, text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    el.innerHTML = text;
+    document.body.append(el);
+    return el;
+  }
+
+  const garden = decorate("div", "garden", "");
+  for (let i = 0; i < Math.ceil(innerWidth / 40); i++) garden.innerHTML += i % 3 === 1 ? tulip(TONES[i % 5]) : flower(TONES[i % 5], true);
+  garden.querySelectorAll("svg").forEach(f => {
+    f.style.width = random(46, 74) + "px";
+    f.style.animationDelay = `${random(0, 1.2)}s, ${-random(0, 4)}s`;
+    f.onpointerdown = e => {
+      f.animate([{ translate: "0 0" }, { translate: "0 -35px" }, { translate: "0 0" }], { duration: 550, easing: "ease-out" });
+      react(["🌸", "😆", "💗"], 5, e.clientX, e.clientY);
+    };
+  });
+
+  [12, 40, 68].forEach((top, i) => {
+    const butterfly = decorate("span", "fly", "🦋");
+    butterfly.style.top = top + "vh";
+    butterfly.style.animationDelay = -i * 9 + "s";
+  });
+
+  // ----- reasons game -----
+  let picked = 0;
+  REASONS.forEach((text, i) => {
+    const bloom = document.createElement("button");
+    bloom.className = "bloom";
+    bloom.setAttribute("aria-label", "Flower " + (i + 1));
+    bloom.innerHTML = flower(TONES[i % 5], false);
+    bloom.onclick = () => {
+      $("reason").textContent = text;
+      $("reason").animate([{ scale: 0.3, opacity: 0 }, { scale: 1.1, opacity: 1 }, { scale: 1 }], { duration: 500 });
+      bloom.animate([{ scale: 1 }, { scale: 1.3 }, { scale: 1.18 }], { duration: 1400, easing: "ease-in-out" });
+      if (!bloom.classList.contains("open")) {
+        bloom.classList.add("open");
+        const order = picked++;
+        setTimeout(() => pickFlower(bloom, TONES[i % 5], order), 1400);
+        $("count").textContent = picked + " of " + REASONS.length + " picked 💐";
+      }
+      const r = bloom.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 14, 90);
+      react([["😊", "🥰", "😍", "🤗", "😘"][i % 5]], 6, r.left + r.width / 2, r.top);
+      if (picked === REASONS.length) { $("toAsk").hidden = false; $("bouquet").classList.add("full"); }
+    };
+    $("blooms").append(bloom);
+  });
+
+  // ----- first date ticket -----
+  document.querySelectorAll(".chips button").forEach(chip => chip.onclick = () => {
+    $("ticket").hidden = false;
+    $("ticket").innerHTML = `🎟️ <b>Date ticket</b><br>${chip.textContent}<br>Good for two: you and me 💗`;
+    const r = chip.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top, 20, 110);
+  });
+
+  // ----- emoji reactions -----
+  const MOODS = [["🥺", "Are you sure?"], ["😳", "Wait, wait..."], ["😢", "My heart..."], ["😭", "Please think again!"], ["🙈", "I can't look"], ["😤", "I won't give up!"], ["🤭", "You're teasing me"], ["🐶", "The puppy says yes"]];
+
+  function react(list, count, x = innerWidth / 2, y = innerHeight / 2) {
+    for (let i = 0; i < count; i++) {
+      const el = decorate("span", "react", list[i % list.length]);
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.animate(
+        [{ transform: "scale(0)", opacity: 1 }, { transform: `translate(${random(-140, 140)}px,${random(-220, 40)}px) scale(${random(1, 1.8)})`, opacity: 0 }],
+        { duration: random(900, 1700), easing: "ease-out" }
+      ).onfinish = () => el.remove();
+    }
+  }
+
+  yes.onpointerenter = () => { $("mascot").textContent = "🤩"; $("say").textContent = "Yes, that one!"; };
+
+  let hugs = 0;
+  $("hug").onclick = () => {
+    react(["🤗", "💞", "🧸"], 12);
+    $("hugs").textContent = "Hugs sent: " + ++hugs;
+  };
+
+  // ----- lively particles (they move away from your finger) -----
+  const sky = decorate("canvas", "sky", "");
+  const pen = sky.getContext("2d");
+  let touch = { x: -999, y: -999 };
+  addEventListener("pointermove", e => touch = { x: e.clientX, y: e.clientY });
+  const resize = () => { sky.width = innerWidth; sky.height = innerHeight; };
+  resize();
+  addEventListener("resize", resize);
+
+  const KINDS = ["🌸", "🌸", "🤍", "✨", "✨", "💗"];
+  const dots = Array.from({ length: innerWidth < 600 ? 10 : 18 }, (_, i) => {
+    const kind = KINDS[i % KINDS.length];
+    return { kind, x: random(0, innerWidth), y: random(0, innerHeight), size: random(10, 26), speed: random(0.3, 1.3) * (i % 8 < 2 ? 1 : -1), phase: random(0, 6.28) };
+  });
+
+  function draw(time) {
+    pen.clearRect(0, 0, sky.width, sky.height);
+    for (const d of dots) {
+      d.y += d.speed;
+      d.x += Math.sin(time / 900 + d.phase) * 0.8;
+      const dx = d.x - touch.x, dy = d.y - touch.y, far = Math.hypot(dx, dy);
+      if (far > 0 && far < 90) { d.x += dx / far * 4; d.y += dy / far * 4; }
+      if (d.y > sky.height + 30) d.y = -30;
+      if (d.y < -30) d.y = sky.height + 30;
+      d.x = (d.x + sky.width) % sky.width;
+      pen.save();
+      pen.translate(d.x, d.y);
+      pen.rotate(Math.sin(time / 700 + d.phase) * 0.7);
+      pen.globalAlpha = d.kind === "✨" ? 0.3 + 0.7 * Math.abs(Math.sin(time / 400 + d.phase)) : 0.9;
+      pen.font = d.size + "px serif";
+      pen.fillText(d.kind, 0, 0);
+      pen.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  // ----- picked flowers fly into a bouquet -----
+  function pickFlower(bloom, color, n) {
+    const stem = document.createElement("span");
+    stem.innerHTML = flower(color, true);
+    stem.style.rotate = (n - (REASONS.length - 1) / 2) * 17 + "deg";
+    $("bouquet").append(stem);
+    const from = bloom.getBoundingClientRect(), to = stem.getBoundingClientRect();
+    stem.animate(
+      [{ translate: `${from.x - to.x}px ${from.y - to.y}px`, scale: 1.5 }, { translate: "0 -50px", scale: 1.15, offset: 0.7 }, { translate: "0 0", scale: 1 }],
+      { duration: 1000, easing: "ease-in-out" }
+    );
+  }
+
+  function tulip(color) {
+    return `<svg viewBox="0 0 60 110"><path d="M30 45V110" stroke="#4f9a68" stroke-width="4"/><path d="M30 92q22-2 25-24q-23 0-25 24" fill="#72c28a"/><path d="M11 16l11 11 8-20 8 20 11-11v20a19 19 0 0 1-38 0z" fill="${color}"/></svg>`;
+  }
+
+  // ----- the garden does a wave -----
+  setInterval(() => {
+    if (document.hidden) return;
+    garden.querySelectorAll("svg").forEach((f, i) =>
+      f.animate([{ translate: "0 0" }, { translate: "0 -24px" }, { translate: "0 0" }], { duration: 550, delay: i * 60, easing: "ease-in-out" }));
+  }, 5000);
+
+  // ----- flower vines on top -----
+  const vine = decorate("div", "vine", `<div class="leaves">${"🌿🍃".repeat(60)}</div><svg class="stem" viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M0 8Q25 28 50 10T100 10T150 10T200 10T250 10T300 10T350 10T400 10" fill="none" stroke="#4f9a68" stroke-width="4"/></svg>`);
+  for (let i = 0; i <= innerWidth / 62; i++) {
+    const strand = document.createElement("span");
+    strand.style.cssText = `left:${i * 62 + 8}px;height:${i % 2 ? random(55, 85) : random(20, 42)}px;animation-delay:${-random(0, 4)}s`;
+    strand.innerHTML = `<b>${i % 4 === 3 ? "💗" : flower(TONES[i % 5], false)}</b>`;
+    strand.onpointerdown = e => react(["🌸", "✨", "🍃"], 6, e.clientX, e.clientY);
+    vine.append(strand);
+  }
+</script>
+</body>
+</html>
